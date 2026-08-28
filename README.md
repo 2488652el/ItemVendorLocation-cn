@@ -3,6 +3,21 @@
 > 本仓库是 [electr0sheep/ItemVendorLocation](https://github.com/electr0sheep/ItemVendorLocation) 的简体中文汉化分支，适配国服客户端（卫月）。
 > 所有界面、聊天输出与提示文本均已汉化，物品名、商人名、商店名等游戏数据由国服客户端自动提供中文。
 
+## 安装方法（卫月自定义插件仓库）
+
+1. 打开卫月插件管理器设置（聊天栏输入 `/xlplugins` → 右上角齿轮「设置」）
+2. 切换到「自定义插件仓库」选项卡，添加以下仓库地址并保存：
+
+   ```
+   https://raw.githubusercontent.com/2488652el/ItemVendorLocation-cn/main/pluginmaster.json
+   ```
+
+3. 在插件管理器中搜索 `Item Vendor Location` 并安装
+
+仓库清单文件为 [pluginmaster.json](pluginmaster.json)，插件包通过 [Releases](https://github.com/2488652el/ItemVendorLocation-cn/releases) 分发。
+
+## 功能介绍
+
 为可从商人处购买的物品添加右键菜单，用于查找出售该物品的商人位置。
 同时提供聊天指令搜索物品：
 `/pvendor` 打开设置窗口

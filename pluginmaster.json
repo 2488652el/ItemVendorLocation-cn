@@ -1,0 +1,29 @@
+[
+  {
+    "Author": "electr0sheep, Nuko",
+    "Name": "Item Vendor Location",
+    "Punchline": "显示可从商人处购买的物品的兑换位置（汉化版）",
+    "Description": "为物品添加右键菜单选项，显示可从哪些商人处购买该物品。完整简体中文汉化，术语与国服客户端一致。",
+    "InternalName": "ItemVendorLocation",
+    "AssemblyVersion": "2.14.0.1",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/2488652el/ItemVendorLocation-cn",
+    "Tags": [
+      "item",
+      "location",
+      "vendor"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "IconUrl": "https://raw.githubusercontent.com/2488652el/ItemVendorLocation-cn/main/Images/icon.png",
+    "ImageUrls": [
+      "https://raw.githubusercontent.com/2488652el/ItemVendorLocation-cn/main/Images/ContextMenu.png"
+    ],
+    "DownloadUrlInstall": "https://github.com/2488652el/ItemVendorLocation-cn/releases/download/v2.14.0.1/latest.zip",
+    "DownloadUrlUpdate": "https://github.com/2488652el/ItemVendorLocation-cn/releases/download/v2.14.0.1/latest.zip",
+    "LastUpdate": 1787934449
+  }
+]
