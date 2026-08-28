@@ -18,12 +18,15 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "显示可从商人处购买的物品的兑换位置（汉化版）",
+    "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/2488652el/ItemVendorLocation-cn/main/Images/icon.png",
     "ImageUrls": [
       "https://raw.githubusercontent.com/2488652el/ItemVendorLocation-cn/main/Images/ContextMenu.png"
     ],
+    "IsHide": "False",
+    "IsTestingExclusive": "False",
+    "LastUpdate": "1787934449",
     "DownloadLinkInstall": "https://github.com/2488652el/ItemVendorLocation-cn/releases/download/v2.14.0.1/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/2488652el/ItemVendorLocation-cn/releases/download/v2.14.0.1/latest.zip",
-    "LastUpdate": 1787934449
+    "DownloadLinkUpdate": "https://github.com/2488652el/ItemVendorLocation-cn/releases/download/v2.14.0.1/latest.zip"
   }
 ]
