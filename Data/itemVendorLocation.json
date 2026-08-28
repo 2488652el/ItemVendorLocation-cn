@@ -1,8 +1,8 @@
 {
   "Author": "electr0sheep",
   "Name": "Item Vendor Location",
-  "Punchline": "Shows you where to buy vendor items",
-  "Description": "Adds a context menu option for items that will show you where to find items you can buy off a vendor",
+  "Punchline": "显示可从商人处购买的物品的兑换位置",
+  "Description": "为物品添加右键菜单选项，显示可从哪些商人处购买该物品（简体中文汉化版）",
   "InternalName": "itemVendorLocation",
   "ApplicableVersion": "any",
   "Tags": [

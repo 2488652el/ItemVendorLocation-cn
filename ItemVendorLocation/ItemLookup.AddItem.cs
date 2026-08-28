@@ -1,4 +1,5 @@
-﻿using ItemVendorLocation.Models;
+using ItemVendorLocation.Models;
+using CheapLoc;
 using Lumina.Excel.Sheets;
 using Lumina.Excel;
 using System;
@@ -255,9 +256,9 @@ public partial class ItemLookup
                                      resident.Singular.ExtractText(), shopName,
                                      new()
                                      {
-                                         new(rewardItem.RewardLow, $"{exchangeItem.Item.Value.Name} min collectability of {refine.LowCollectability}"),
-                                         new(rewardItem.RewardMid, $"{exchangeItem.Item.Value.Name} min collectability of {refine.MidCollectability}"),
-                                         new(rewardItem.RewardHigh, $"{exchangeItem.Item.Value.Name} min collectability of {refine.HighCollectability}"),
+                                         new(rewardItem.RewardLow, Localization.Localize("MinCollectability", "{0} min collectability of {1}", exchangeItem.Item.Value.Name.ExtractText(), refine.LowCollectability)),
+                                         new(rewardItem.RewardMid, Localization.Localize("MinCollectability", "{0} min collectability of {1}", exchangeItem.Item.Value.Name.ExtractText(), refine.MidCollectability)),
+                                         new(rewardItem.RewardHigh, Localization.Localize("MinCollectability", "{0} min collectability of {1}", exchangeItem.Item.Value.Name.ExtractText(), refine.HighCollectability)),
                                      }, /* Will build cost later*/
                                      _npcLocations.TryGetValue(npcBase.RowId, out var value) ? value : null,
                                      ItemType.CollectableExchange /*Yes this is special shop*/);

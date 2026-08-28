@@ -1,4 +1,4 @@
-﻿using Dalamud.Game.Text.SeStringHandling;
+using Dalamud.Game.Text.SeStringHandling;
 using Dalamud.Plugin.Services;
 using Dalamud.Utility;
 using FFXIVClientStructs.FFXIV.Client.UI;
@@ -9,6 +9,7 @@ using Lumina.Excel.Sheets;
 using Lumina.Text.Expressions;
 using Lumina.Text.ReadOnly;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using static System.Net.Mime.MediaTypeNames;
 
@@ -17,6 +18,19 @@ internal class HighlightMenus : IDisposable
 {
     private NpcInfo[] _npcInfo = [];
     private ItemInfo? _itemInfo = null;
+
+    // 国服客户端收藏品商店类型（如“交换改良用材料（刻木匠）”）与单选按钮节点 ID 的映射
+    private static readonly Dictionary<string, uint> CnCollectablesShopTypes = new()
+    {
+        ["刻木匠"] = (uint)CollectablesShopIconIndex.Carpentry,
+        ["锻铁匠"] = (uint)CollectablesShopIconIndex.Blacksmithing,
+        ["铸甲匠"] = (uint)CollectablesShopIconIndex.Armoring,
+        ["雕金匠"] = (uint)CollectablesShopIconIndex.Goldsmithing,
+        ["制革匠"] = (uint)CollectablesShopIconIndex.Leatherworking,
+        ["裁衣匠"] = (uint)CollectablesShopIconIndex.Clothcrafting,
+        ["炼金术士"] = (uint)CollectablesShopIconIndex.Alchemy,
+        ["烹调师"] = (uint)CollectablesShopIconIndex.Cooking,
+    };
 
     public HighlightMenus()
     {
@@ -427,13 +441,27 @@ internal class HighlightMenus : IDisposable
 
         try
         {
-            var shop = _npcInfo.First(n => n.ShopName.Contains("Oddly Specific Materials Exchange"));
-            var shopType = shop.ShopName.Split("\n")[1].Split("Oddly Specific Materials Exchange (")[1].Split(")")[0];
-            var index = Enum.GetValues<CollectablesShopIconIndex>()[Enum.GetNames<CollectablesShopIconIndex>().ToList().FindIndex(e => e == shopType)];
-            var itemCost = shop.Costs[0].Item2.Split(" min ")[0];
+            // CN client: 商店名为“交换改良用材料（刻木匠）”等形式
+            var shop = _npcInfo.First(n => n.ShopName.Contains("Oddly Specific Materials Exchange") || n.ShopName.Contains("交换改良用材料"));
+            var shopLine = shop.ShopName.Split("\n")[1];
+            var costDescription = shop.Costs[0].Item2;
 
-            var radioButton = (AtkComponentRadioButton*)collectablesShopAddon->GetComponentByNodeId((uint)index);
-            radioButton->ButtonBGNode->Color = Dalamud.Utility.Numerics.VectorExtensions.ToByteColor(Service.Configuration.ShopHighlightColor);
+            uint? radioIndex = null;
+            if (shopLine.Contains("Oddly Specific Materials Exchange ("))
+            {
+                var shopType = shopLine.Split("Oddly Specific Materials Exchange (")[1].Split(")")[0];
+                radioIndex = (uint)Enum.GetValues<CollectablesShopIconIndex>()[Enum.GetNames<CollectablesShopIconIndex>().ToList().FindIndex(e => e == shopType)];
+            }
+            else if (shopLine.Contains("（") && CnCollectablesShopTypes.TryGetValue(shopLine.Split("（")[1].Split("）")[0], out var cnIndex))
+            {
+                radioIndex = cnIndex;
+            }
+
+            if (radioIndex.HasValue)
+            {
+                var radioButton = (AtkComponentRadioButton*)collectablesShopAddon->GetComponentByNodeId(radioIndex.Value);
+                radioButton->ButtonBGNode->Color = Dalamud.Utility.Numerics.VectorExtensions.ToByteColor(Service.Configuration.ShopHighlightColor);
+            }
 
             var itemList = (AtkComponentTreeList*)collectablesShopAddon->GetComponentByNodeId(28);
 
@@ -455,7 +483,7 @@ internal class HighlightMenus : IDisposable
                     continue;
                 }
                 var itemName = ((ReadOnlySeStringSpan)text->NodeText.AsSpan()).ExtractText().Split(" ")[0];
-                if (itemName == itemCost)
+                if (costDescription.StartsWith(itemName))
                 {
                     text->TextColor = Dalamud.Utility.Numerics.VectorExtensions.ToByteColor(Service.Configuration.ShopHighlightColor);
                     // strangely, it doesn't seem like the list gets its color updated until we set the text below

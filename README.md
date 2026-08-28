@@ -1,45 +1,52 @@
-# ItemVendorLocation
-Adds a context menu to find vendor locations for items that can be purchased from a vendor.
-Also adds a chat command that can be used to search for items
-`pvendor` opens the configuration window
-`pvendor ceruleum tank` searches for an item with "ceruleum tank" in the name. This is not case-sensitive and results are limited
-to a maximum of 50.
+# ItemVendorLocation 物品兑换位置（简体中文汉化版）
 
-The plugin provides the following indicators to know if an item is sold by a vendor:
-1. The game indicates the shop selling price without any plugins
+> 本仓库是 [electr0sheep/ItemVendorLocation](https://github.com/electr0sheep/ItemVendorLocation) 的简体中文汉化分支，适配国服客户端（卫月）。
+> 所有界面、聊天输出与提示文本均已汉化，物品名、商人名、商店名等游戏数据由国服客户端自动提供中文。
+
+为可从商人处购买的物品添加右键菜单，用于查找出售该物品的商人位置。
+同时提供聊天指令搜索物品：
+`/pvendor` 打开设置窗口
+`/pvendor 青磷水车` 搜索名称中包含“青磷水车”的物品。搜索不区分大小写，结果最多显示 50 条。
+
+插件通过以下方式提示物品是否可由商人出售：
+1. 游戏本身会显示商店贩售价格，无需插件
 
 ![Alt text](/Images/GilVendor.png?raw=true "Item Sold for Gil")
 
-2. If the plugin determines an item is sold by a GC vendor, the item's popup will show the price in your GC's currency
+2. 如果插件判断物品由国防联军商人出售，物品提示框中会显示对应国防联军的军票价格
 
 ![Alt text](/Images/GCVendor.png?raw=true "Item Sold for GC Seals")
 
-3. If the plugin determines an item is sold by other vendors, the item's popup will show that it is sold by Special Vendors
+3. 如果插件判断物品由其他商人出售，物品提示框中会显示为特殊商店
 
 ![Alt text](/Images//SpecialVendor.png?raw=true "Item Sold for other currency")
 
-4. If the item is not sold by any vendors, the shop selling price will show None
+4. 如果没有任何商人出售该物品，商店贩售价格将显示为“无”
 
 ![Alt text](/Images/NoVendors.png?raw=true "Item not sold for any currency")
 
-If the item is sold by a vendor, a new option will be added to the item's context menu. When clicked, this option can display
-results in one of two possible formats.
+如果物品可由商人出售，物品的右键菜单中会新增一个选项。点击后，结果可以两种方式显示。
 
 ![Alt text](/Images/ContextMenu.png?raw=true "Item Context Menu")
 
-1. The plugin will show a list of all possible vendors in a plugin GUI window
+1. 在插件窗口中显示所有出售该物品的商人列表
 
 ![Alt text](/Images/VendorLocations.png?raw=true "Vendor Locations")
 
-2. It can simply find the first vendor and link the coordinates in the in-game chat
+2. 直接找到第一个商人，并将其坐标发送到游戏内聊天栏
 
 ![Alt text](/Images/ChatVendorLocation.png?raw=true "Vendor Location")
 
-In addition, there is a chat command that can be used i.e. `/pvendor bronze chaser hammer`
+此外，还可以使用聊天指令，例如 `/pvendor 青铜追击者之锤`
 
-# Contributors
-I appreciate everyone who has contributed, visible over there to the right.
+# 贡献者
+感谢所有为原版插件做出贡献的人（可在原仓库右侧查看）。
 
-It would be remiss of me to not give special mention to [Nuko](https://github.com/NukoOoOoOoO) for a near complete rewrite.
-They reworked the plugin to completly remove Garland Tools as the data source. This must have taken a ton of work, and is
-much appreciated! In addition to this, Nuko continues to maintain and add features to the plugin regularly. Thanks a ton Nuko!
+特别感谢 [Nuko](https://github.com/NukoOoOoOoO) 对插件近乎完全的重写。
+他/她 rework 了整个插件，彻底移除了 Garland Tools 数据源。这项工作量巨大，
+不胜感激！此外，Nuko 仍在持续维护并为插件添加新功能。非常感谢 Nuko！
+
+# 汉化说明
+- 汉化范围为插件全部用户可见文本（右键菜单、设置窗口、结果窗口、聊天输出、物品提示框等）。
+- 汉化通过 [CheapLoc](https://github.com/kawaiiDango/CheapLoc) 接入，简体中文由 `ClientLanguage` 为 4（国服/卫月）时自动启用，其他语言客户端仍显示原有文本。
+- 术语与国服客户端保持一致（如“商店贩售价格”“部队战绩”“收藏品交易”等）。

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
+using CheapLoc;
 using Dalamud.Game.Gui.ContextMenu;
 using Dalamud.Game.Text.SeStringHandling;
 using FFXIVClientStructs.FFXIV.Client.Game;
@@ -211,14 +212,14 @@ internal class Utilities
 
         if (itemInfo == null)
         {
-            return "Shop Selling Price: None";
+            return Loc.Localize("TooltipShopSellingPriceNone", "Shop Selling Price: None");
         }
 
         switch (itemInfo.Type)
         {
             case ItemType.GilShop:
                 var costStr = itemInfo.NpcInfos[0].Costs[0].Item1.ToString();
-                return $"Shop Selling Price: {costStr}";
+                return Localization.Localize("TooltipShopSellingPrice", "Shop Selling Price: {0}", $"{costStr}");
             case ItemType.GcShop:
                 var npcInfos = itemInfo.NpcInfos;
                 var playerGC = UIState.Instance()->PlayerState.GrandCompany;
@@ -233,17 +234,17 @@ internal class Utilities
 
                 costStr = $"{info.Costs[0].Item2} x{info.Costs[0].Item1}";
 
-                return $"Shop Selling Price: {costStr}";
+                return Localization.Localize("TooltipShopSellingPrice", "Shop Selling Price: {0}", costStr);
             case ItemType.SpecialShop:
-                return "Shop Selling Price: Special Shop";
+                return Localization.Localize("TooltipShopSellingPrice", "Shop Selling Price: {0}", Loc.Localize("TooltipSpecialShop", "Special Shop"));
             case ItemType.FcShop:
                 info = itemInfo.NpcInfos.First();
-                costStr = $"FC Credits x{info.Costs[0].Item1}";
-                return $"Shop Selling Price: {costStr}";
+                costStr = $"{Loc.Localize("TooltipFcCredits", "FC Credits")} x{info.Costs[0].Item1}";
+                return Localization.Localize("TooltipShopSellingPrice", "Shop Selling Price: {0}", costStr);
             case ItemType.CollectableExchange:
-                return $"Shop Selling Price: Collectables Exchange Reward";
+                return Localization.Localize("TooltipShopSellingPrice", "Shop Selling Price: {0}", Loc.Localize("TooltipCollectablesReward", "Collectables Exchange Reward"));
             default:
-                return "Shop Selling Price: None";
+                return Loc.Localize("TooltipShopSellingPriceNone", "Shop Selling Price: None");
         }
 
     }
